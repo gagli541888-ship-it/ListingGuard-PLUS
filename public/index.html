@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-border E-commerce Infringement & Compliance Copy Checker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .result-item {
+            animation: slideIn 0.3s ease-out;
+        }
+        .risk-high {
+            border-left: 4px solid #ef4444;
+        }
+        .risk-medium {
+            border-left: 4px solid #f59e0b;
+        }
+        .risk-low {
+            border-left: 4px solid #10b981;
+        }
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                🛡️ Infringement & Compliance Copy Checker
+            </h1>
+            <p class="text-gray-600">Designed for Cross-border E-commerce Sellers - Smart Detection of Product Copy Risks</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Input Section -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">📝 输入产品文案</h2>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">产品文案</label>
+                    <textarea id="input-text" rows="10" placeholder="粘贴你的标题 / 五点 / 描述等文案…" 
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                </div>
+
+                <button id="btn-check"
+                        class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition duration-200 transform hover:scale-105">
+                    🔍 开始检测
+                </button>
+
+                <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                    <p class="text-sm text-blue-800">
+                        <strong>💡 提示：</strong> 将调用 AI 对文案进行侵权/违禁/合规风险检测。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">📊 检测结果</h2>
+                
+                <div id="result-area" class="space-y-4">
+                    <div class="text-center py-12 text-gray-400">
+                        <svg class="mx-auto h-24 w-24 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <p class="text-lg">等待检测…</p>
+                        <p class="text-sm mt-2">请输入文案并点击“开始检测”</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Knowledge Base -->
+        <div class="mt-8 bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">📚 Common Infringement & Compliance Knowledge</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 bg-red-50 rounded-lg border border-red-200">
+                    <h3 class="font-semibold text-red-800 mb-2">🚫 Brand Infringement</h3>
+                    <ul class="text-sm text-red-700 space-y-1">
+                        <li>• Unauthorized use of brand names</li>
+                        <li>• Counterfeit product descriptions</li>
+                        <li>• Confusingly similar phrasing</li>
+                        <li>• Fake "Official", "Authentic"</li>
+                    </ul>
+                </div>
+                <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <h3 class="font-semibold text-yellow-800 mb-2">⚠️ False Claims</h3>
+                    <ul class="text-sm text-yellow-700 space-y-1">
+                        <li>• Exaggerated product efficacy</li>
+                        <li>• False medical claims</li>
+                        <li>• Unverified data</li>
+                        <li>• Absolute terms</li>
+                    </ul>
+                </div>
+                <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <h3 class="font-semibold text-green-800 mb-2">✅ Compliance Suggestions</h3>
+                    <ul class="text-sm text-green-700 space-y-1">
+                        <li>• Use objective descriptions</li>
+                        <li>• Provide real parameters</li>
+                        <li>• Comply with platform rules</li>
+                        <li>• Mark certification info</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const inputTextEl = document.getElementById('input-text');
+        const checkBtnEl = document.getElementById('btn-check');
+        const resultAreaEl = document.getElementById('result-area');
+
+        function renderLoading() {
+            resultAreaEl.innerHTML = `
+                <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div class="flex items-center gap-3 text-blue-800">
+                        <div class="h-3 w-3 rounded-full bg-blue-600 pulse"></div>
+                        <div class="font-semibold">正在检测中…</div>
+                    </div>
+                    <div class="text-sm text-blue-700 mt-2">已发送到 /api/check，等待 AI 返回结果。</div>
+                </div>
+            `;
+        }
+
+        function renderError(message) {
+            resultAreaEl.innerHTML = `
+                <div class="p-4 bg-red-50 border border-red-200 rounded-lg">
+                    <div class="font-semibold text-red-800 mb-1">检测失败</div>
+                    <div class="text-sm text-red-700 whitespace-pre-wrap">${message}</div>
+                </div>
+            `;
+        }
+
+        function renderResult(resultText) {
+            resultAreaEl.innerHTML = `
+                <div class="p-4 bg-white border border-gray-200 rounded-lg">
+                    <div class="font-semibold text-gray-800 mb-2">AI 检测结果</div>
+                    <div class="text-sm text-gray-700 whitespace-pre-wrap leading-6">${resultText}</div>
+                </div>
+            `;
+        }
+
+        async function checkCopy() {
+            const text = (inputTextEl.value || '').trim();
+            if (!text) {
+                renderError('请输入要检测的文案。');
+                return;
+            }
+
+            const originalBtnText = checkBtnEl.textContent;
+            checkBtnEl.disabled = true;
+            checkBtnEl.textContent = '正在检测…';
+            renderLoading();
+
+            try {
+                const resp = await fetch('/api/check', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text }),
+                });
+
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok) {
+                    const message = data?.error || `请求失败（HTTP ${resp.status}）`;
+                    renderError(message);
+                    return;
+                }
+
+                if (data?.result) {
+                    renderResult(data.result);
+                    return;
+                }
+
+                renderError('后端未返回 result 字段。');
+            } catch (e) {
+                renderError(e?.message || '网络错误，请稍后再试。');
+            } finally {
+                checkBtnEl.disabled = false;
+                checkBtnEl.textContent = originalBtnText;
+            }
+        }
+
+        checkBtnEl.addEventListener('click', checkCopy);
+    </script>
+</body>
+</html>
